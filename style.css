@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #17243b;
+  background: #f0f4f8;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+main {
+  max-width: 46rem;
+  margin: auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 0.8rem;
+  box-shadow: 0 0.25rem 1.5rem #17243b1a;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin: 1.25rem 0 0.4rem;
+}
+
+textarea, select, input {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+}
+
+textarea, select {
+  padding: 0.7rem;
+  border: 1px solid #8798ad;
+  border-radius: 0.35rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+textarea[readonly] {
+  background: #f5f8fc;
+}
+
+#error {
+  color: #a51d27;
+}
+
+#error:empty {
+  display: none;
+}
+
+.note {
+  color: #52657a;
+  font-size: 0.9rem;
+}
