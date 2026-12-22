@@ -1,38 +1,38 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Översätt text till svenska lekspråk.">
-  <title>Lekspråksöversättaren</title>
+  <meta name="description" content="Translate text into Swedish play languages.">
+  <title>Play Language Translator</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <main>
-    <h1>Lekspråksöversättaren</h1>
-    <p>Översätt text till rövarspråket och andra svenska lekspråk.</p>
+    <h1>Play Language Translator</h1>
+    <p>Translate text into Robber Language and other Swedish play languages.</p>
 
-    <label for="language">Språk</label>
+    <label for="language">Language</label>
     <select id="language">
-      <option value="ro">Rövarspråket</option>
-      <option value="sv">Svenska från rövarspråket</option>
-      <option value="st">Stjärnspråket</option>
-      <option value="vi">Viskspråket</option>
-      <option value="be">Bebisspråket</option>
-      <option value="al">Allspråket</option>
-      <option value="fi">Fikonspråket</option>
+      <option value="ro">Robber Language</option>
+      <option value="sv">Swedish from Robber Language</option>
+      <option value="st">Star Language</option>
+      <option value="vi">Whisper Language</option>
+      <option value="be">Baby Language</option>
+      <option value="al">All Language</option>
+      <option value="fi">Fig Language</option>
     </select>
 
-    <label for="input">Text att översätta</label>
-    <textarea id="input" rows="8" placeholder="Skriv din text här"></textarea>
-    <label for="file">Eller välj en textfil (UTF-8)</label>
+    <label for="input">Text to translate</label>
+    <textarea id="input" rows="8" placeholder="Type or paste text here"></textarea>
+    <label for="file">Or choose a text file (UTF-8)</label>
     <input id="file" type="file" accept=".txt,text/plain">
     <p id="error" role="alert"></p>
 
-    <label for="output">Översättning</label>
+    <label for="output">Translation</label>
     <textarea id="output" rows="8" readonly></textarea>
-    <p class="note">Texten och filen behandlas lokalt i din webbläsare.</p>
+    <p class="note">Your text and file are processed locally in your browser.</p>
   </main>
 </body>
 </html>

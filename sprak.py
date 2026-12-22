@@ -7,12 +7,12 @@ VOWELS = set("aeiouyåäöAEIOUYÅÄÖ")
 
 
 def stjarnsprak(text: str) -> str:
-    """Lägger till '*' mellan bokstäver i varje ord: 'Stjärna' -> 'S*t*j*ä*r*n*a'."""
+    """Adds '*' between letters in each word: 'Star' -> 'S*t*a*r'."""
     words = text.split(" ")
     result = []
     for word in words:
         letters = [c for c in word if c in CONSONANTS or c in VOWELS]
-        # Om ordet bara består av bokstäver läggs '*' enbart mellan dem
+        # Add separators only when the entire word consists of letters.
         if len(letters) == len(word) and len(word) > 1:
             result.append("*".join(word))
         else:
@@ -21,17 +21,17 @@ def stjarnsprak(text: str) -> str:
 
 
 def visksprak(text: str) -> str:
-    """Ersätter alla vokaler med mellanslag: 'kor' -> 'k r'."""
+    """Replaces every vowel with a space: 'kor' -> 'k r'."""
     return "".join(" " if c in VOWELS else c for c in text)
 
 
 def rovarsprak(text: str) -> str:
-    """Fördubblar konsonanter med ett 'o' emellan: 'kor' -> 'kokoror'."""
+    """Duplicates consonants with an 'o' between: 'kor' -> 'kokoror'."""
     return "".join(f"{c}o{c}" if c in CONSONANTS else c for c in text)
 
 
 def svenskarovarsprak(text: str) -> str:
-    """Översätter tillbaka från rövarspråket till svenska."""
+    """Translates text back from Robber Language to Swedish."""
     result = []
     i = 0
     while i < len(text):
@@ -49,7 +49,7 @@ def svenskarovarsprak(text: str) -> str:
 
 
 def bebissprak(text: str) -> str:
-    """Upprepar första stavelsen (fram till första vokalen) tre gånger."""
+    """Repeats the first syllable (through the first vowel) three times."""
     result = []
     for word in text.split():
         for i, c in enumerate(word):
@@ -57,12 +57,12 @@ def bebissprak(text: str) -> str:
                 result.append(word[: i + 1] * 3)
                 break
         else:
-            result.append(word)  # Behåll ord som helt saknar vokaler
+            result.append(word)  # Keep words that have no vowels.
     return " ".join(result)
 
 
 def allspraket(text: str) -> str:
-    """Flyttar konsonanter före första vokalen till slutet och lägger till 'all'."""
+    """Moves consonants before the first vowel to the end and adds 'all'."""
     result = []
     for word in text.split():
         for i, c in enumerate(word):
@@ -75,7 +75,7 @@ def allspraket(text: str) -> str:
 
 
 def fikonspraket(text: str) -> str:
-    """Delar ordet efter första vokalen, sätter 'fi' först och 'kon' sist."""
+    """Splits after the first vowel, then adds 'fi' first and 'kon' last."""
     result = []
     for word in text.split():
         for i, c in enumerate(word):
@@ -88,50 +88,50 @@ def fikonspraket(text: str) -> str:
 
 
 LANGUAGES = {
-    "st": ("Stjärnspråket", stjarnsprak),
-    "vi": ("Viskspråket", visksprak),
-    "ro": ("Rövarspråket", rovarsprak),
-    "sv": ("Svenska från Rövarspråket", svenskarovarsprak),
-    "be": ("Bebisspråket", bebissprak),
-    "al": ("Allspråket", allspraket),
-    "fi": ("Fikonspråket", fikonspraket),
+    "st": ("Star Language", stjarnsprak),
+    "vi": ("Whisper Language", visksprak),
+    "ro": ("Robber Language", rovarsprak),
+    "sv": ("Swedish from Robber Language", svenskarovarsprak),
+    "be": ("Baby Language", bebissprak),
+    "al": ("All Language", allspraket),
+    "fi": ("Fig Language", fikonspraket),
 }
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Översätt text, filer eller stdin till svenska lekspråk."
+        description="Translate text, files, or stdin into Swedish play languages."
     )
     parser.add_argument(
         "text",
         nargs="?",
-        help="Text att översätta (om varken --file eller pipe används).",
+        help="Text to translate (if neither --file nor a pipe is used).",
     )
     parser.add_argument(
-        "-f", "--file", help="Sökväg till en textfil att översätta."
+        "-f", "--file", help="Path to a text file to translate."
     )
     parser.add_argument(
         "-l",
         "--lang",
         choices=LANGUAGES.keys(),
         required=True,
-        help="Målspråk: st (stjärn), vi (visk), ro (rövar), sv (från rövar), be (bebis), al (all), fi (fikon).",
+        help="Target language: st (star), vi (whisper), ro (robber), sv (from robber), be (baby), al (all), fi (fig).",
     )
     args = parser.parse_args()
 
-    # Hämta indata från fil, direkt argument eller stdin (pipe)
+    # Read input from a file, a direct argument, or stdin (pipe).
     if args.file:
         try:
             with open(args.file, encoding="utf-8") as f:
                 input_text = f.read()
         except FileNotFoundError:
-            sys.exit(f"Fel: Filen '{args.file}' hittades inte.")
+            sys.exit(f"Error: File '{args.file}' was not found.")
     elif args.text:
         input_text = args.text
     elif not sys.stdin.isatty():
         input_text = sys.stdin.read().strip()
     else:
-        parser.error("Du måste ange en text, en fil (--file) eller skicka in text via pipe.")
+        parser.error("Provide text, a file (--file), or piped input.")
 
     lang_name, func = LANGUAGES[args.lang]
     print(f"{lang_name}: {func(input_text)}")

@@ -21,6 +21,6 @@ file.addEventListener("change", async () => {
     input.value = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     translate();
   } catch {
-    error.textContent = "Kunde inte läsa filen. Kontrollera att den är kodad i UTF-8.";
+    error.textContent = "Could not read the file. Make sure it is encoded in UTF-8.";
   }
 });
