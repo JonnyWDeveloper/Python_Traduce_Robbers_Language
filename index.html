@@ -27,7 +27,11 @@
     <label for="input">Text to translate</label>
     <textarea id="input" rows="8" placeholder="Type or paste text here"></textarea>
     <label for="file">Or choose a text file (UTF-8)</label>
-    <input id="file" type="file" accept=".txt,text/plain">
+    <div class="file-picker">
+      <input id="file" class="file-input" type="file" accept=".txt,text/plain">
+      <label class="file-button" for="file">Choose file</label>
+      <span id="file-name" class="file-name">No file selected</span>
+    </div>
     <p id="error" role="alert"></p>
 
     <label for="output">Translation</label>

@@ -49,6 +49,47 @@ textarea[readonly] {
   background: #f5f8fc;
 }
 
+.file-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.5rem;
+}
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.file-button {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #8798ad;
+  border-radius: 0.35rem;
+  background: #f5f8fc;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.file-button:hover {
+  background: #eaf0f7;
+}
+
+.file-input:focus-visible + .file-button {
+  outline: 3px solid #8bb8ee;
+  outline-offset: 2px;
+}
+
+.file-name {
+  color: #52657a;
+  overflow-wrap: anywhere;
+}
+
 #error {
   color: #a51d27;
 }

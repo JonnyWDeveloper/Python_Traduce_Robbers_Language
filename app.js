@@ -4,6 +4,7 @@ const input = document.querySelector("#input");
 const output = document.querySelector("#output");
 const language = document.querySelector("#language");
 const file = document.querySelector("#file");
+const fileName = document.querySelector("#file-name");
 const error = document.querySelector("#error");
 
 function translate() {
@@ -14,7 +15,11 @@ input.addEventListener("input", translate);
 language.addEventListener("change", translate);
 file.addEventListener("change", async () => {
   const selectedFile = file.files[0];
-  if (!selectedFile) return;
+  if (!selectedFile) {
+    fileName.textContent = "No file selected";
+    return;
+  }
+  fileName.textContent = selectedFile.name;
   error.textContent = "";
   try {
     const bytes = await selectedFile.arrayBuffer();
